@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Elde Tutma Önerileri{% endblock %}
+{% block page_title %}Elde Tutma Önerileri{% endblock %}
+
+{% block content %}
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3>Yüksek Riskli Müşteriler İçin Aksiyon Önerileri</h3>
+            <p>{{ toplam_riskli }} yüksek riskli müşteriden en riskli 20'si. Öneriler müşterinin davranış verilerine göre kural tabanlı üretilir.</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Müşteri</th>
+                    <th>Risk Oranı</th>
+                    <th>Önerilen Aksiyonlar</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in musteriler %}
+                <tr>
+                    <td>Müşteri {{ m["CLIENTNUM"] }}</td>
+                    <td>%{{ (m["Churn_Risk_Skor"] * 100) | round | int }}</td>
+                    <td>
+                        <ul style="padding-left: 18px;">
+                            {% for o in m["oneriler"] %}
+                            <li>{{ o }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('customer_detail', customer_id=m['CLIENTNUM']) }}" class="detail-link">Detay</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

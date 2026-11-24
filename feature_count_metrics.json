@@ -1,0 +1,278 @@
+{
+  "3": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal"
+    ],
+    "cv": {
+      "accuracy": 0.9132189396881973,
+      "precision": 0.7008841420801664,
+      "recall": 0.8056999705275567,
+      "f1": 0.7493867821869027,
+      "roc_auc": 0.959161913340607
+    },
+    "test": {
+      "accuracy": 0.9160908193484699,
+      "precision": 0.7111716621253406,
+      "recall": 0.803076923076923,
+      "f1": 0.7543352601156069,
+      "roc_auc": 0.9600108533441867,
+      "confusion_matrix": [
+        [
+          1595,
+          106
+        ],
+        [
+          64,
+          261
+        ]
+      ]
+    }
+  },
+  "4": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1"
+    ],
+    "cv": {
+      "accuracy": 0.9305015955704832,
+      "precision": 0.7511868673255679,
+      "recall": 0.851019746536988,
+      "f1": 0.7976509759022543,
+      "roc_auc": 0.9715071913708773
+    },
+    "test": {
+      "accuracy": 0.9279368213228035,
+      "precision": 0.7452054794520548,
+      "recall": 0.8369230769230769,
+      "f1": 0.7884057971014493,
+      "roc_auc": 0.969519287297065,
+      "confusion_matrix": [
+        [
+          1608,
+          93
+        ],
+        [
+          53,
+          272
+        ]
+      ]
+    }
+  },
+  "5": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1",
+      "Total_Relationship_Count"
+    ],
+    "cv": {
+      "accuracy": 0.9470429775858523,
+      "precision": 0.8104123552619731,
+      "recall": 0.8763601532567049,
+      "f1": 0.8418735613211965,
+      "roc_auc": 0.9815443288754843
+    },
+    "test": {
+      "accuracy": 0.9427443237907206,
+      "precision": 0.8028985507246377,
+      "recall": 0.8523076923076923,
+      "f1": 0.826865671641791,
+      "roc_auc": 0.9771392393614616,
+      "confusion_matrix": [
+        [
+          1633,
+          68
+        ],
+        [
+          48,
+          277
+        ]
+      ]
+    }
+  },
+  "6": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1",
+      "Total_Relationship_Count",
+      "Avg_Utilization_Ratio"
+    ],
+    "cv": {
+      "accuracy": 0.9503760062756568,
+      "precision": 0.8240676137076781,
+      "recall": 0.8802004126142057,
+      "f1": 0.8509337598458314,
+      "roc_auc": 0.9816502507020196
+    },
+    "test": {
+      "accuracy": 0.9442250740375123,
+      "precision": 0.8063583815028902,
+      "recall": 0.8584615384615385,
+      "f1": 0.8315946348733234,
+      "roc_auc": 0.9780925247591914,
+      "confusion_matrix": [
+        [
+          1634,
+          67
+        ],
+        [
+          46,
+          279
+        ]
+      ]
+    }
+  },
+  "7": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1",
+      "Total_Relationship_Count",
+      "Avg_Utilization_Ratio",
+      "Total_Amt_Chng_Q4_Q1"
+    ],
+    "cv": {
+      "accuracy": 0.9569176167736726,
+      "precision": 0.8488579126059822,
+      "recall": 0.8917152961980548,
+      "f1": 0.8695367419608262,
+      "roc_auc": 0.987285288681421
+    },
+    "test": {
+      "accuracy": 0.9466929911154985,
+      "precision": 0.8073654390934845,
+      "recall": 0.8769230769230769,
+      "f1": 0.8407079646017699,
+      "roc_auc": 0.9828354361687697,
+      "confusion_matrix": [
+        [
+          1633,
+          68
+        ],
+        [
+          40,
+          285
+        ]
+      ]
+    }
+  },
+  "8": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1",
+      "Total_Relationship_Count",
+      "Avg_Utilization_Ratio",
+      "Total_Amt_Chng_Q4_Q1",
+      "Months_Inactive_12_mon"
+    ],
+    "cv": {
+      "accuracy": 0.9604979398481353,
+      "precision": 0.8625497055594412,
+      "recall": 0.8986147951665193,
+      "f1": 0.8798260279960903,
+      "roc_auc": 0.9883681072237032
+    },
+    "test": {
+      "accuracy": 0.9481737413622903,
+      "precision": 0.8179190751445087,
+      "recall": 0.8707692307692307,
+      "f1": 0.8435171385991058,
+      "roc_auc": 0.9830072807850586,
+      "confusion_matrix": [
+        [
+          1638,
+          63
+        ],
+        [
+          42,
+          283
+        ]
+      ]
+    }
+  },
+  "9": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1",
+      "Total_Relationship_Count",
+      "Avg_Utilization_Ratio",
+      "Total_Amt_Chng_Q4_Q1",
+      "Months_Inactive_12_mon",
+      "Contacts_Count_12_mon"
+    ],
+    "cv": {
+      "accuracy": 0.9591398389958948,
+      "precision": 0.8575996262552152,
+      "recall": 0.8955437665782494,
+      "f1": 0.8758538112837371,
+      "roc_auc": 0.9883777045452368
+    },
+    "test": {
+      "accuracy": 0.9491609081934848,
+      "precision": 0.8153409090909091,
+      "recall": 0.8830769230769231,
+      "f1": 0.8478581979320532,
+      "roc_auc": 0.9843169176502511,
+      "confusion_matrix": [
+        [
+          1636,
+          65
+        ],
+        [
+          38,
+          287
+        ]
+      ]
+    }
+  },
+  "10": {
+    "ozellikler": [
+      "Total_Trans_Ct",
+      "Total_Trans_Amt",
+      "Total_Revolving_Bal",
+      "Total_Ct_Chng_Q4_Q1",
+      "Total_Relationship_Count",
+      "Avg_Utilization_Ratio",
+      "Total_Amt_Chng_Q4_Q1",
+      "Months_Inactive_12_mon",
+      "Contacts_Count_12_mon",
+      "Credit_Limit"
+    ],
+    "cv": {
+      "accuracy": 0.9612386044279937,
+      "precision": 0.8647067395589376,
+      "recall": 0.9001503094606542,
+      "f1": 0.8818790800190281,
+      "roc_auc": 0.9885173595121038
+    },
+    "test": {
+      "accuracy": 0.9496544916090819,
+      "precision": 0.8213256484149856,
+      "recall": 0.8769230769230769,
+      "f1": 0.8482142857142857,
+      "roc_auc": 0.9842626509293178,
+      "confusion_matrix": [
+        [
+          1639,
+          62
+        ],
+        [
+          40,
+          285
+        ]
+      ]
+    }
+  }
+}

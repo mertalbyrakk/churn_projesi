@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+Müşteriler
+{% endblock %}
+
+{% block page_title %}
+Müşteriler
+{% endblock %}
+
+{% block content %}
+
+<div class="customers-header">
+    <div>
+        <h2>Müşteriler</h2>
+        <p>Tüm müşterileri görüntüleyin ve risk durumlarını inceleyin.</p>
+    </div>
+
+</div>
+
+<div class="customer-filters">
+    <input
+        type="text"
+        class="search-input"
+        placeholder="Müşteri ara..."
+    >
+
+    <select class="risk-filter">
+        <option value="">Tüm Risk Seviyeleri</option>
+        <option value="low">Düşük Risk</option>
+        <option value="medium">Orta Risk</option>
+        <option value="high">Yüksek Risk</option>
+    </select>
+</div>
+
+<div class="table-card customers-table-card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Müşteri</th>
+                    <th>Kredi Limiti</th>
+                    <th>Yıllık İşlem Sayısı</th>
+                    <th>Kredi Kullanım Oranı</th>
+                    <th>İnaktif Ay Sayısı</th>
+                    <th>Risk Oranı</th>
+                    <th>Risk Seviyesi</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for musteri in musteriler %}
+                <tr>
+                    <td>Müşteri {{ musteri["CLIENTNUM"] }}</td>
+                    <td>₺{{ "{:,.0f}".format(musteri["Credit_Limit"]).replace(",", ".") }}</td>
+                    <td>{{ musteri["Total_Trans_Ct"] }}</td>
+                    <td>%{{ (musteri["Avg_Utilization_Ratio"] * 100) | round | int }}</td>
+                    <td>{{ musteri["Months_Inactive_12_mon"] }}</td>
+                    <td>%{{ (musteri["Churn_Risk_Skor"] * 100) | round | int }}</td>
+                    <td>
+                        {% if musteri["Churn_Risk_Skor"] >= 0.7 %}
+                            <span class="risk-badge high-risk">Yüksek</span>
+                        {% elif musteri["Churn_Risk_Skor"] >= 0.3 %}
+                            <span class="risk-badge medium-risk">Orta</span>
+                        {% else %}
+                            <span class="risk-badge low-risk">Düşük</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('customer_detail', customer_id=musteri['CLIENTNUM']) }}" class="detail-link">
+                            Detay
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

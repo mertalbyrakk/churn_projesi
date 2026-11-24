@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <p>Toplam Müşteri</p>
+        <h2>{{ "{:,}".format(toplam_musteri).replace(",", ".") }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Düşük Risk</p>
+        <h2>{{ "{:,}".format(dusuk_risk).replace(",", ".") }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Orta Risk</p>
+        <h2>{{ "{:,}".format(orta_risk).replace(",", ".") }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Yüksek Risk</p>
+        <h2>{{ "{:,}".format(yuksek_risk).replace(",", ".") }}</h2>
+    </div>
+
+</div>
+
+<div class="chart-card">
+    <div class="chart-header">
+        <h3>Churn Risk Dağılımı</h3>
+        <p>Müşterilerin risk seviyelerine göre dağılımı</p>
+    </div>
+
+    <div class="chart-area">
+        <canvas
+            id="riskChart"
+            data-dusuk="{{ dusuk_risk }}"
+            data-orta="{{ orta_risk }}"
+            data-yuksek="{{ yuksek_risk }}"
+        ></canvas>
+    </div>
+</div>
+
+<div class="table-card">
+
+    <div class="table-header">
+        <div>
+            <h3>En Riskli Müşteriler</h3>
+            <p>Churn ihtimali en yüksek müşteriler</p>
+        </div>
+
+        <a href="{{ url_for('customers') }}" class="view-all-button">Tümünü Gör</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Müşteri</th>
+                    <th>Kredi Limiti</th>
+                    <th>Yıllık İşlem Sayısı</th>
+                    <th>Kredi Kullanım Oranı</th>
+                    <th>Risk Oranı</th>
+                    <th>Risk Seviyesi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for musteri in en_riskli %}
+                <tr>
+                    <td>Müşteri {{ musteri["CLIENTNUM"] }}</td>
+                    <td>₺{{ "{:,.0f}".format(musteri["Credit_Limit"]).replace(",", ".") }}</td>
+                    <td>{{ musteri["Total_Trans_Ct"] }}</td>
+                    <td>%{{ (musteri["Avg_Utilization_Ratio"] * 100) | round | int }}</td>
+                    <td>%{{ (musteri["Churn_Risk_Skor"] * 100) | round | int }}</td>
+                    <td>
+                        {% if musteri["Churn_Risk_Skor"] >= 0.7 %}
+                            <span class="risk-badge high-risk">Yüksek</span>
+                        {% elif musteri["Churn_Risk_Skor"] >= 0.3 %}
+                            <span class="risk-badge medium-risk">Orta</span>
+                        {% else %}
+                            <span class="risk-badge low-risk">Düşük</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}
+Model Performansı
+{% endblock %}
+
+{% block page_title %}
+Model Performansı
+{% endblock %}
+
+{% block content %}
+
+<div class="chart-card">
+    <div class="chart-header">
+        <h3>Nihai Model — Test Seti Sonuçları</h3>
+        <p>Modelin daha önce hiç görmediği 2.026 müşteri üzerindeki gerçek performansı</p>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <p>Doğruluk (Accuracy)</p>
+            <h2>%{{ (metrics.nihai_test.accuracy * 100) | round(1) }}</h2>
+        </div>
+        <div class="card">
+            <p>Kesinlik (Precision)</p>
+            <h2>%{{ (metrics.nihai_test.precision * 100) | round(1) }}</h2>
+        </div>
+        <div class="card">
+            <p>Duyarlılık (Recall)</p>
+            <h2>%{{ (metrics.nihai_test.recall * 100) | round(1) }}</h2>
+        </div>
+        <div class="card">
+            <p>F1 Skoru</p>
+            <h2>%{{ (metrics.nihai_test.f1 * 100) | round(1) }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3>18 Özellik vs 10 Özellik Karşılaştırması</h3>
+            <p>5 katlamalı çapraz doğrulama ortalamaları (± standart sapma)</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Metrik</th>
+                    <th>18 Özellikli Model</th>
+                    <th>10 Özellikli Model</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Doğruluk (Accuracy)</td>
+                    <td>%{{ (metrics.cv_18_ozellik.accuracy.ortalama * 100) | round(2) }} ± {{ (metrics.cv_18_ozellik.accuracy.std * 100) | round(2) }}</td>
+                    <td>%{{ (metrics.cv_10_ozellik.accuracy.ortalama * 100) | round(2) }} ± {{ (metrics.cv_10_ozellik.accuracy.std * 100) | round(2) }}</td>
+                </tr>
+                <tr>
+                    <td>Kesinlik (Precision)</td>
+                    <td>%{{ (metrics.cv_18_ozellik.precision.ortalama * 100) | round(2) }} ± {{ (metrics.cv_18_ozellik.precision.std * 100) | round(2) }}</td>
+                    <td>%{{ (metrics.cv_10_ozellik.precision.ortalama * 100) | round(2) }} ± {{ (metrics.cv_10_ozellik.precision.std * 100) | round(2) }}</td>
+                </tr>
+                <tr>
+                    <td>Duyarlılık (Recall)</td>
+                    <td>%{{ (metrics.cv_18_ozellik.recall.ortalama * 100) | round(2) }} ± {{ (metrics.cv_18_ozellik.recall.std * 100) | round(2) }}</td>
+                    <td>%{{ (metrics.cv_10_ozellik.recall.ortalama * 100) | round(2) }} ± {{ (metrics.cv_10_ozellik.recall.std * 100) | round(2) }}</td>
+                </tr>
+                <tr>
+                    <td>F1 Skoru</td>
+                    <td>%{{ (metrics.cv_18_ozellik.f1.ortalama * 100) | round(2) }} ± {{ (metrics.cv_18_ozellik.f1.std * 100) | round(2) }}</td>
+                    <td>%{{ (metrics.cv_10_ozellik.f1.ortalama * 100) | round(2) }} ± {{ (metrics.cv_10_ozellik.f1.std * 100) | round(2) }}</td>
+                </tr>
+                <tr>
+                    <td>ROC-AUC</td>
+                    <td>%{{ (metrics.cv_18_ozellik.roc_auc.ortalama * 100) | round(2) }} ± {{ (metrics.cv_18_ozellik.roc_auc.std * 100) | round(2) }}</td>
+                    <td>%{{ (metrics.cv_10_ozellik.roc_auc.ortalama * 100) | round(2) }} ± {{ (metrics.cv_10_ozellik.roc_auc.std * 100) | round(2) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <div class="detail-card">
+        <h3>Karışıklık Matrisi (Nihai Test Seti)</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Tahmin: Kalacak</th>
+                        <th>Tahmin: Churn Edecek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gerçek: Kaldı</strong></td>
+                        <td>{{ metrics.nihai_test.confusion_matrix[0][0] }}</td>
+                        <td>{{ metrics.nihai_test.confusion_matrix[0][1] }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gerçek: Churn Etti</strong></td>
+                        <td>{{ metrics.nihai_test.confusion_matrix[1][0] }}</td>
+                        <td>{{ metrics.nihai_test.confusion_matrix[1][1] }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<div class="detail-card">
+    <h3>Modelde Kullanılan 10 Özellik</h3>
+
+    {% set ozellik_isimleri = {
+        "Total_Trans_Ct": "Yıllık İşlem Sayısı",
+        "Total_Trans_Amt": "Yıllık İşlem Tutarı",
+        "Total_Revolving_Bal": "Devreden Bakiye",
+        "Total_Ct_Chng_Q4_Q1": "İşlem Sayısı Değişimi (Ç4/Ç1)",
+        "Total_Relationship_Count": "İlişki/Ürün Sayısı",
+        "Avg_Utilization_Ratio": "Kredi Kullanım Oranı",
+        "Total_Amt_Chng_Q4_Q1": "İşlem Tutarı Değişimi (Ç4/Ç1)",
+        "Months_Inactive_12_mon": "İnaktif Ay Sayısı (Son 12 Ay)",
+        "Contacts_Count_12_mon": "Banka Temas Sayısı (Son 12 Ay)",
+        "Credit_Limit": "Kredi Limiti"
+    } %}
+
+    <div class="feature-list">
+        {% for ozellik in metrics.kullanilan_ozellikler %}
+        <div class="feature-item">
+            <span class="feature-number">{{ loop.index }}.</span>
+            <span class="feature-name">
+                <strong>{{ ozellik }}</strong>
+                <span class="feature-name-tr">({{ ozellik_isimleri[ozellik] }})</span>
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</div>
+
+<div class="chart-card">
+    <div class="chart-header">
+        <h3>Özellik Sayısına Göre Performans</h3>
+        <p>SHAP sırasına göre ilk 3, 4, ... 10 özellikle eğitilen modellerin çapraz doğrulama sonuçları (%)</p>
+    </div>
+    <div class="chart-area">
+        <canvas
+            id="ozellikChart"
+            data-etiketler="{{ grafik.k | join(',') }}"
+            data-recall="{{ grafik.recall | join(',') }}"
+            data-f1="{{ grafik.f1 | join(',') }}"
+            data-auc="{{ grafik.auc | join(',') }}"
+        ></canvas>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3>Özellik Sayısı Kıyaslama Tablosu</h3>
+            <p>CV: 5 katlamalı çapraz doğrulama ortalaması, Test: dokunulmamış 2.026 müşteri</p>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Özellik Sayısı</th>
+                    <th>CV Duyarlılık</th>
+                    <th>CV Kesinlik</th>
+                    <th>CV F1</th>
+                    <th>CV ROC-AUC</th>
+                    <th>Test Duyarlılık</th>
+                    <th>Test F1</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for k in grafik.k %}
+                <tr>
+                    <td><strong>{{ k }}</strong></td>
+                    <td>%{{ (fc[k].cv.recall * 100) | round(2) }}</td>
+                    <td>%{{ (fc[k].cv.precision * 100) | round(2) }}</td>
+                    <td>%{{ (fc[k].cv.f1 * 100) | round(2) }}</td>
+                    <td>%{{ (fc[k].cv.roc_auc * 100) | round(2) }}</td>
+                    <td>%{{ (fc[k].test.recall * 100) | round(2) }}</td>
+                    <td>%{{ (fc[k].test.f1 * 100) | round(2) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

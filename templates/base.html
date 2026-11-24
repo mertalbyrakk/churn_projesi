@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Churn Yönetim Sistemi{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <aside class="sidebar">
+
+            <div class="logo-area">
+                <h2>ChurnAI</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('customers') }}">Müşteriler</a>
+                <a href="{{ url_for('churn_prediction') }}">Churn Tahmini</a>
+                <a href="{{ url_for('retention') }}">Elde Tutma Önerileri</a>
+                <a href="{{ url_for('model_performance') }}">Model Performansı</a>
+            </nav>
+
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div class="page-title">
+                    {% block page_title %}
+                    Dashboard
+                    {% endblock %}
+                </div>
+
+                <div class="user-area">
+                    <span>Mert Albayrak</span>
+                </div>
+
+            </header>
+
+            <main class="content">
+
+                {% block content %}
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

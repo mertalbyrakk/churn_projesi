@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+Müşteri Detayı
+{% endblock %}
+
+{% block page_title %}
+Müşteri Detayı
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-grid">
+
+    <div class="detail-card">
+        <h3>Müşteri Bilgileri</h3>
+
+        <div class="detail-row">
+            <span>Müşteri No</span>
+            <strong>{{ musteri["CLIENTNUM"] }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Kredi Limiti</span>
+            <strong>₺{{ "{:,.0f}".format(musteri["Credit_Limit"]).replace(",", ".") }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Yıllık İşlem Sayısı</span>
+            <strong>{{ musteri["Total_Trans_Ct"] }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Yıllık İşlem Tutarı</span>
+            <strong>₺{{ "{:,.0f}".format(musteri["Total_Trans_Amt"]).replace(",", ".") }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Kredi Kullanım Oranı</span>
+            <strong>%{{ (musteri["Avg_Utilization_Ratio"] * 100) | round | int }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Devreden Bakiye</span>
+            <strong>₺{{ "{:,.0f}".format(musteri["Total_Revolving_Bal"]).replace(",", ".") }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>İlişki/Ürün Sayısı</span>
+            <strong>{{ musteri["Total_Relationship_Count"] }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>İnaktif Ay Sayısı (Son 12 Ay)</span>
+            <strong>{{ musteri["Months_Inactive_12_mon"] }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Banka ile Temas Sayısı (Son 12 Ay)</span>
+            <strong>{{ musteri["Contacts_Count_12_mon"] }}</strong>
+        </div>
+    </div>
+
+    <div class="detail-card risk-summary-card">
+        <h3>Churn Riski</h3>
+        <div class="risk-score">%{{ (musteri["Churn_Risk_Skor"] * 100) | round | int }}</div>
+        {% if musteri["Churn_Risk_Skor"] >= 0.7 %}
+            <span class="risk-badge high-risk">Yüksek Risk</span>
+        {% elif musteri["Churn_Risk_Skor"] >= 0.3 %}
+            <span class="risk-badge medium-risk">Orta Risk</span>
+        {% else %}
+            <span class="risk-badge low-risk">Düşük Risk</span>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

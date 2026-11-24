@@ -1,0 +1,75 @@
+{
+  "cv_18_ozellik": {
+    "accuracy": {
+      "ortalama": 0.9580295656544886,
+      "std": 0.007115209624914464
+    },
+    "precision": {
+      "ortalama": 0.8681230328147681,
+      "std": 0.029164555213292122
+    },
+    "recall": {
+      "ortalama": 0.8725375773651637,
+      "std": 0.029759630260821873
+    },
+    "f1": {
+      "ortalama": 0.8698556916286473,
+      "std": 0.021316606760856407
+    },
+    "roc_auc": {
+      "ortalama": 0.9876425345282565,
+      "std": 0.0038360537409392504
+    }
+  },
+  "cv_10_ozellik": {
+    "accuracy": {
+      "ortalama": 0.9564246273828836,
+      "std": 0.005801959570664655
+    },
+    "precision": {
+      "ortalama": 0.843783009745675,
+      "std": 0.015989232740519606
+    },
+    "recall": {
+      "ortalama": 0.8947804302976717,
+      "std": 0.031379461900418085
+    },
+    "f1": {
+      "ortalama": 0.8682527395124492,
+      "std": 0.018624493003481436
+    },
+    "roc_auc": {
+      "ortalama": 0.9876170287098247,
+      "std": 0.0030996747426630987
+    }
+  },
+  "nihai_test": {
+    "accuracy": 0.9619940769990128,
+    "precision": 0.8604651162790697,
+    "recall": 0.9107692307692308,
+    "f1": 0.8849028400597907,
+    "roc_auc": 0.9871360738027406,
+    "confusion_matrix": [
+      [
+        1653,
+        48
+      ],
+      [
+        29,
+        296
+      ]
+    ]
+  },
+  "kullanilan_ozellikler": [
+    "Total_Trans_Ct",
+    "Total_Trans_Amt",
+    "Total_Revolving_Bal",
+    "Total_Ct_Chng_Q4_Q1",
+    "Total_Relationship_Count",
+    "Avg_Utilization_Ratio",
+    "Total_Amt_Chng_Q4_Q1",
+    "Months_Inactive_12_mon",
+    "Contacts_Count_12_mon",
+    "Credit_Limit"
+  ]
+}
